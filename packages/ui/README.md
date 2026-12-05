@@ -49,7 +49,7 @@ console.log(mobileTheme.colors.green)
 - `mobileTheme` adapts portable `@mitumba/tokens` values for native use.
 - `resolveLineHeight` converts type scale multipliers into React Native line heights.
 - `MitumbaText` provides semantic typography, tone, and weight.
-- `MitumbaButton` provides accessible action variants, loading state, and native touch feedback.
+- `MitumbaButton` provides accessible action variants, loading state, and native touch feedback. An optional `icon` render prop draws a decorative glyph before the label in the variant's foreground colour (`{ color, size }`); the host supplies the glyph from its own icon set, and the label stays the accessible name.
 - `useReducedMotion` exposes the effective native reduced-motion policy.
 - `ReducedMotionProvider` supplies a deterministic policy to one controlled subtree.
 - `elevation` maps semantic depth levels to native Android and iOS surface styles.
