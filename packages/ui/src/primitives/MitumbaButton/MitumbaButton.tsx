@@ -81,6 +81,13 @@ const indicatorColors: Record<MitumbaButtonVariant, string> = {
   danger: actionColors.danger.foreground,
 }
 
+// The glyph tracks the label's visual weight at each size.
+const iconSizes: Record<MitumbaButtonSize, number> = {
+  small: 16,
+  medium: 18,
+  large: 20,
+}
+
 const resolveConsumerStyle = (
   style: MitumbaButtonProps['style'],
   state: PressableStateCallbackType,
@@ -93,6 +100,7 @@ export function MitumbaButton({
   loading = false,
   fullWidth = false,
   disabled = false,
+  icon,
   accessibilityLabel,
   style,
   ...pressableProps
@@ -120,6 +128,15 @@ export function MitumbaButton({
         fullWidth && styles.fullWidth,
       ]}
     >
+      {icon === undefined ? null : (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={[styles.icon, loading && styles.hiddenLabel]}
+        >
+          {icon({ color: indicatorColors[variant], size: iconSizes[size] })}
+        </View>
+      )}
       <MitumbaText
         accessibilityElementsHidden={loading}
         importantForAccessibility={loading ? 'no-hide-descendants' : 'auto'}
@@ -163,6 +180,9 @@ const styles = StyleSheet.create({
   },
   hiddenLabel: {
     opacity: 0,
+  },
+  icon: {
+    marginRight: mobileTheme.spacing.sm,
   },
   loadingIndicator: {
     ...StyleSheet.absoluteFill,

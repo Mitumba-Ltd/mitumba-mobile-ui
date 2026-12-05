@@ -12,6 +12,7 @@ import {
   mobileTheme,
   useReducedMotion,
   type ElevationLevel,
+  type MitumbaButtonIconProps,
 } from '@mitumba/mobile-ui'
 
 const elevationDescriptions: Record<ElevationLevel, string> = {
@@ -37,6 +38,17 @@ function ShowcaseSection({ title, children }: ShowcaseSectionProps) {
         {title}
       </MitumbaText>
       <View style={styles.sectionContent}>{children}</View>
+    </View>
+  )
+}
+
+// A host-drawn glyph: the package ships no icon set, so the showcase draws a plus from two bars.
+function PlusGlyph({ color, size }: MitumbaButtonIconProps) {
+  const bar = Math.max(2, Math.round(size / 8))
+  return (
+    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ position: 'absolute', width: size, height: bar, backgroundColor: color }} />
+      <View style={{ position: 'absolute', width: bar, height: size, backgroundColor: color }} />
     </View>
   )
 }
@@ -129,6 +141,30 @@ export function App() {
             <MitumbaText tone="secondary">
               Primary action pressed {pressCount} {pressCount === 1 ? 'time' : 'times'}.
             </MitumbaText>
+          </ShowcaseSection>
+
+          <ShowcaseSection title="Actions with a leading icon">
+            <MitumbaButton fullWidth icon={PlusGlyph} onPress={() => undefined}>
+              Add a listing
+            </MitumbaButton>
+            <MitumbaButton fullWidth icon={PlusGlyph} variant="secondary" onPress={() => undefined}>
+              Add a listing
+            </MitumbaButton>
+            <MitumbaButton fullWidth icon={PlusGlyph} variant="ghost" onPress={() => undefined}>
+              Add a listing
+            </MitumbaButton>
+            <MitumbaButton
+              fullWidth
+              icon={PlusGlyph}
+              size="small"
+              variant="danger"
+              onPress={() => undefined}
+            >
+              Remove
+            </MitumbaButton>
+            <MitumbaButton fullWidth icon={PlusGlyph} loading onPress={() => undefined}>
+              Adding listing
+            </MitumbaButton>
           </ShowcaseSection>
 
           <ShowcaseSection title="Reduced motion">
