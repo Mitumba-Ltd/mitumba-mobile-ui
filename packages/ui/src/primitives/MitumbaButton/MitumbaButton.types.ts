@@ -1,7 +1,16 @@
+import type { ReactNode } from 'react'
 import type { PressableProps } from 'react-native'
 
 export type MitumbaButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type MitumbaButtonSize = 'small' | 'medium' | 'large'
+
+/** What a leading icon receives, so the glyph matches the label it sits beside. */
+export interface MitumbaButtonIconProps {
+  /** The foreground colour of the button's variant. */
+  color: string
+  /** The glyph size for the button's size: small 16, medium 18, large 20. */
+  size: number
+}
 
 type ControlledPressableProps =
   | 'accessibilityRole'
@@ -26,4 +35,9 @@ export interface MitumbaButtonProps extends Omit<PressableProps, ControlledPress
   disabled?: boolean
   /** Stretches the button to the width of its parent. */
   fullWidth?: boolean
+  /**
+   * Renders a decorative glyph before the label. The host supplies the glyph from its own icon
+   * set; it is hidden from assistive technology, so the label stays the accessible name.
+   */
+  icon?: (props: MitumbaButtonIconProps) => ReactNode
 }
