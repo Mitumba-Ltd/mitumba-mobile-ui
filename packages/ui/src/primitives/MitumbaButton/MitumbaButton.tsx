@@ -100,6 +100,7 @@ export function MitumbaButton({
   loading = false,
   fullWidth = false,
   disabled = false,
+  icon,
   accessibilityLabel,
   style,
   ...pressableProps
@@ -127,6 +128,15 @@ export function MitumbaButton({
         fullWidth && styles.fullWidth,
       ]}
     >
+      {icon === undefined ? null : (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={[styles.icon, loading && styles.hiddenLabel]}
+        >
+          {icon({ color: indicatorColors[variant], size: iconSizes[size] })}
+        </View>
+      )}
       <MitumbaText
         accessibilityElementsHidden={loading}
         importantForAccessibility={loading ? 'no-hide-descendants' : 'auto'}
@@ -170,6 +180,9 @@ const styles = StyleSheet.create({
   },
   hiddenLabel: {
     opacity: 0,
+  },
+  icon: {
+    marginRight: mobileTheme.spacing.sm,
   },
   loadingIndicator: {
     ...StyleSheet.absoluteFill,
