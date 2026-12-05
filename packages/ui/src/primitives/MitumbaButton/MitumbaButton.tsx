@@ -81,6 +81,13 @@ const indicatorColors: Record<MitumbaButtonVariant, string> = {
   danger: actionColors.danger.foreground,
 }
 
+// The glyph tracks the label's visual weight at each size.
+const iconSizes: Record<MitumbaButtonSize, number> = {
+  small: 16,
+  medium: 18,
+  large: 20,
+}
+
 const resolveConsumerStyle = (
   style: MitumbaButtonProps['style'],
   state: PressableStateCallbackType,
