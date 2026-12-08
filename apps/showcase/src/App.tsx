@@ -170,26 +170,36 @@ export function App() {
 
           <ShowcaseSection title="Loading placeholders">
             <MitumbaText tone="secondary">
-              Placeholders are hidden from the screen reader; the list around them announces that it is loading.
+              Placeholders are hidden from the screen reader; the list around them announces that it
+              is loading.
             </MitumbaText>
             <ReducedMotionProvider value={false}>
-              <MitumbaText tone="secondary">Motion on: the placeholders pulse together.</MitumbaText>
-            <Surface accessibilityLabel="Loading listings" accessibilityState={{ busy: true }} accessible bordered>
-              <View style={styles.skeletonRow}>
-                <Skeleton shape="circle" />
-                <View style={styles.skeletonLines}>
-                  <Skeleton width="70%" />
-                  <Skeleton width="40%" />
+              <MitumbaText tone="secondary">
+                Motion on: the placeholders pulse together.
+              </MitumbaText>
+              <Surface
+                accessibilityLabel="Loading listings"
+                accessibilityState={{ busy: true }}
+                accessible
+                bordered
+              >
+                <View style={styles.skeletonRow}>
+                  <Skeleton shape="circle" />
+                  <View style={styles.skeletonLines}>
+                    <Skeleton width="70%" />
+                    <Skeleton width="40%" />
+                  </View>
                 </View>
-              </View>
-              <Skeleton shape="rect" />
-            </Surface>
+                <Skeleton shape="rect" />
+              </Surface>
             </ReducedMotionProvider>
             <Surface tone="subtle">
               <Skeleton tone="subtle" width="60%" />
             </Surface>
             <ReducedMotionProvider value>
-              <MitumbaText tone="secondary">Reduced motion: the same placeholders, without the pulse.</MitumbaText>
+              <MitumbaText tone="secondary">
+                Reduced motion: the same placeholders, without the pulse.
+              </MitumbaText>
               <View style={styles.skeletonRow}>
                 <Skeleton shape="circle" size={32} />
                 <Skeleton width="50%" />
@@ -201,7 +211,9 @@ export function App() {
             </View>
           </ShowcaseSection>
 
-          <ShowcaseSection title="Reduced motion">            <MitumbaText tone="secondary">
+          <ShowcaseSection title="Reduced motion">
+            {' '}
+            <MitumbaText tone="secondary">
               The live card follows the device. Deterministic cards exercise both public override
               states without a showcase-owned platform listener.
             </MitumbaText>

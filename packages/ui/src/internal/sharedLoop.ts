@@ -13,7 +13,10 @@ export interface SharedLoop {
   acquire(): () => void
 }
 
-export function createSharedLoop(durationMs: number, easing: (value: number) => number = Easing.inOut(Easing.ease)): SharedLoop {
+export function createSharedLoop(
+  durationMs: number,
+  easing: (value: number) => number = Easing.inOut(Easing.ease),
+): SharedLoop {
   const value = new Animated.Value(0)
   let subscribers = 0
   let running: Animated.CompositeAnimation | null = null
@@ -23,7 +26,14 @@ export function createSharedLoop(durationMs: number, easing: (value: number) => 
     acquire() {
       subscribers += 1
       if (subscribers === 1) {
-        running = Animated.loop(Animated.timing(value, { toValue: 1, duration: durationMs, easing, useNativeDriver: true }))
+        running = Animated.loop(
+          Animated.timing(value, {
+            toValue: 1,
+            duration: durationMs,
+            easing,
+            useNativeDriver: true,
+          }),
+        )
         running.start()
       }
       let released = false
