@@ -32,6 +32,8 @@ export function createSharedLoop(
             duration: durationMs,
             easing,
             useNativeDriver: true,
+            // An endless loop must not hold an interaction handle, or runAfterInteractions would wait for it.
+            isInteraction: false,
           }),
         )
         running.start()
