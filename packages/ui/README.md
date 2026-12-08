@@ -55,6 +55,7 @@ console.log(mobileTheme.colors.green)
 - `elevation` maps semantic depth levels to native Android and iOS surface styles.
 - `Surface` provides a non-interactive container with semantic tone, radius, spacing, and depth.
 - `Skeleton` provides a decorative loading placeholder (`text`, `circle`, `rect`; `default` and `subtle` tones). It is hidden from assistive technology, so the containing region announces busy. All skeletons share one native pulse, which stops under reduced motion; `animated={false}` keeps it static.
+- `IconButton` provides an icon-only action with a required `accessibilityLabel`, the button variants (default `ghost`), and 44, 48 and 56 point square targets. The host draws the glyph through the `icon` render prop (`{ color, size }`); it is hidden from assistive technology, so the label is the only announcement. `loading` shows a native activity indicator and announces busy.
 
 Only exports from the package root are public API. Imports into `src/` or `lib/` are unsupported.
 
