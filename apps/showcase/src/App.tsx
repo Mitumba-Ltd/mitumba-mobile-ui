@@ -4,6 +4,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 
 import {
+  IconButton,
   MitumbaButton,
   MitumbaText,
   ReducedMotionProvider,
@@ -167,8 +168,34 @@ export function App() {
             </MitumbaButton>
           </ShowcaseSection>
 
-          <ShowcaseSection title="Reduced motion">
+          <ShowcaseSection title="Icon-only actions">
             <MitumbaText tone="secondary">
+              Each target is at least 44 points square; the screen reader reads only the label.
+            </MitumbaText>
+            <View style={styles.row}>
+              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} onPress={() => undefined} />
+              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} variant="primary" onPress={() => undefined} />
+              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} variant="secondary" onPress={() => undefined} />
+              <IconButton accessibilityLabel="Remove the listing" icon={PlusGlyph} variant="danger" onPress={() => undefined} />
+            </View>
+            <View style={styles.row}>
+              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} size="small" variant="secondary" onPress={() => undefined} />
+              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} size="medium" variant="secondary" onPress={() => undefined} />
+              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} size="large" variant="secondary" onPress={() => undefined} />
+            </View>
+            <View style={styles.row}>
+              <IconButton accessibilityLabel="Add a listing" disabled icon={PlusGlyph} variant="primary" onPress={() => undefined} />
+              <IconButton accessibilityLabel="Adding the listing" icon={PlusGlyph} loading variant="primary" onPress={() => undefined} />
+              <IconButton
+                accessibilityLabel="Ongeza tangazo jipya kwenye duka lako la nguo za mitumba"
+                icon={() => null}
+                variant="secondary"
+                onPress={() => undefined}
+              />
+            </View>
+          </ShowcaseSection>
+
+          <ShowcaseSection title="Reduced motion">            <MitumbaText tone="secondary">
               The live card follows the device. Deterministic cards exercise both public override
               states without a showcase-owned platform listener.
             </MitumbaText>
@@ -378,6 +405,12 @@ const styles = StyleSheet.create({
     gap: mobileTheme.spacing.lg,
   },
   sectionContent: {
+    gap: mobileTheme.spacing.base,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
     gap: mobileTheme.spacing.base,
   },
   policyGrid: {
