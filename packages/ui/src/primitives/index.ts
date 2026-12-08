@@ -1,4 +1,5 @@
 export * from './MitumbaButton'
 export * from './MitumbaText'
+export * from './Progress'
 export * from './Skeleton'
 export * from './Surface'
