@@ -173,19 +173,68 @@ export function App() {
               Each target is at least 44 points square; the screen reader reads only the label.
             </MitumbaText>
             <View style={styles.row}>
-              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} onPress={() => undefined} />
-              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} variant="primary" onPress={() => undefined} />
-              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} variant="secondary" onPress={() => undefined} />
-              <IconButton accessibilityLabel="Remove the listing" icon={PlusGlyph} variant="danger" onPress={() => undefined} />
+              <IconButton
+                accessibilityLabel="Add a listing"
+                icon={PlusGlyph}
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Add a listing"
+                icon={PlusGlyph}
+                variant="primary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Add a listing"
+                icon={PlusGlyph}
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Remove the listing"
+                icon={PlusGlyph}
+                variant="danger"
+                onPress={() => undefined}
+              />
             </View>
             <View style={styles.row}>
-              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} size="small" variant="secondary" onPress={() => undefined} />
-              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} size="medium" variant="secondary" onPress={() => undefined} />
-              <IconButton accessibilityLabel="Add a listing" icon={PlusGlyph} size="large" variant="secondary" onPress={() => undefined} />
+              <IconButton
+                accessibilityLabel="Add a listing"
+                icon={PlusGlyph}
+                size="small"
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Add a listing"
+                icon={PlusGlyph}
+                size="medium"
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Add a listing"
+                icon={PlusGlyph}
+                size="large"
+                variant="secondary"
+                onPress={() => undefined}
+              />
             </View>
             <View style={styles.row}>
-              <IconButton accessibilityLabel="Add a listing" disabled icon={PlusGlyph} variant="primary" onPress={() => undefined} />
-              <IconButton accessibilityLabel="Adding the listing" icon={PlusGlyph} loading variant="primary" onPress={() => undefined} />
+              <IconButton
+                accessibilityLabel="Add a listing"
+                disabled
+                icon={PlusGlyph}
+                variant="primary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Adding the listing"
+                icon={PlusGlyph}
+                loading
+                variant="primary"
+                onPress={() => undefined}
+              />
               <IconButton
                 accessibilityLabel="Ongeza tangazo jipya kwenye duka lako la nguo za mitumba"
                 icon={() => null}
@@ -195,7 +244,9 @@ export function App() {
             </View>
           </ShowcaseSection>
 
-          <ShowcaseSection title="Reduced motion">            <MitumbaText tone="secondary">
+          <ShowcaseSection title="Reduced motion">
+            {' '}
+            <MitumbaText tone="secondary">
               The live card follows the device. Deterministic cards exercise both public override
               states without a showcase-owned platform listener.
             </MitumbaText>

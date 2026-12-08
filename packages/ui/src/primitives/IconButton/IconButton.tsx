@@ -14,10 +14,19 @@ import type { IconButtonProps, IconButtonSize, IconButtonVariant } from './IconB
 const actionColors = mobileTheme.semanticColors.actions
 
 const variantStyles = StyleSheet.create<Record<IconButtonVariant, ViewStyle>>({
-  primary: { backgroundColor: actionColors.primary.background, borderColor: actionColors.primary.border },
-  secondary: { backgroundColor: actionColors.secondary.background, borderColor: actionColors.secondary.border },
+  primary: {
+    backgroundColor: actionColors.primary.background,
+    borderColor: actionColors.primary.border,
+  },
+  secondary: {
+    backgroundColor: actionColors.secondary.background,
+    borderColor: actionColors.secondary.border,
+  },
   ghost: { backgroundColor: actionColors.ghost.background, borderColor: actionColors.ghost.border },
-  danger: { backgroundColor: actionColors.danger.background, borderColor: actionColors.danger.border },
+  danger: {
+    backgroundColor: actionColors.danger.background,
+    borderColor: actionColors.danger.border,
+  },
 })
 
 const foregrounds: Record<IconButtonVariant, string> = {
@@ -29,15 +38,20 @@ const foregrounds: Record<IconButtonVariant, string> = {
 
 // The same targets as MitumbaButton at each size; the smallest is the platform minimum.
 const sizeStyles = StyleSheet.create<Record<IconButtonSize, ViewStyle>>({
-  small: { height: mobileTheme.interaction.minimumTouchTarget, width: mobileTheme.interaction.minimumTouchTarget },
+  small: {
+    height: mobileTheme.interaction.minimumTouchTarget,
+    width: mobileTheme.interaction.minimumTouchTarget,
+  },
   medium: { height: 48, width: 48 },
   large: { height: 56, width: 56 },
 })
 
 const glyphSizes: Record<IconButtonSize, number> = { small: 20, medium: 22, large: 24 }
 
-const resolveConsumerStyle = (style: IconButtonProps['style'], state: PressableStateCallbackType): StyleProp<ViewStyle> =>
-  typeof style === 'function' ? style(state) : style
+const resolveConsumerStyle = (
+  style: IconButtonProps['style'],
+  state: PressableStateCallbackType,
+): StyleProp<ViewStyle> => (typeof style === 'function' ? style(state) : style)
 
 /**
  * An icon-only action with a guaranteed touch target and one clear announcement.
