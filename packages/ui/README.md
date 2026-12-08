@@ -56,6 +56,7 @@ console.log(mobileTheme.colors.green)
 - `Surface` provides a non-interactive container with semantic tone, radius, spacing, and depth.
 - `Skeleton` provides a decorative loading placeholder (`text`, `circle`, `rect`; `default` and `subtle` tones). It is hidden from assistive technology, so the containing region announces busy. All skeletons share one native pulse, which stops under reduced motion; `animated={false}` keeps it static.
 - `Progress` provides a linear progress bar. With a `value` (clamped to `min`..`max`) it exposes the progressbar role and its value; without one it announces busy and a segment sweeps, or a steady fill shows under reduced motion. It never runs the work itself; name it with `accessibilityLabel`.
+- `IconButton` provides an icon-only action with a required `accessibilityLabel`, the button variants (default `ghost`), and 44, 48 and 56 point square targets. The host draws the glyph through the `icon` render prop (`{ color, size }`); it is hidden from assistive technology, so the label is the only announcement. `loading` shows a native activity indicator and announces busy.
 
 Only exports from the package root are public API. Imports into `src/` or `lib/` are unsupported.
 
