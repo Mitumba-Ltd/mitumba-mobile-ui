@@ -54,6 +54,7 @@ console.log(mobileTheme.colors.green)
 - `ReducedMotionProvider` supplies a deterministic policy to one controlled subtree.
 - `elevation` maps semantic depth levels to native Android and iOS surface styles.
 - `Surface` provides a non-interactive container with semantic tone, radius, spacing, and depth.
+- `Skeleton` provides a decorative loading placeholder (`text`, `circle`, `rect`; `default` and `subtle` tones). It is hidden from assistive technology, so the containing region announces busy. All skeletons share one native pulse, which stops under reduced motion; `animated={false}` keeps it static.
 
 Only exports from the package root are public API. Imports into `src/` or `lib/` are unsupported.
 
