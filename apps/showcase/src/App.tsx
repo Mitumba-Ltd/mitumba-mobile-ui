@@ -194,7 +194,7 @@ export function App() {
               </Surface>
             </ReducedMotionProvider>
             <Surface tone="subtle">
-              <Skeleton tone="subtle" width="60%" />
+              <Skeleton animated={false} tone="subtle" width="60%" />
             </Surface>
             <ReducedMotionProvider value>
               <MitumbaText tone="secondary">
