@@ -212,7 +212,6 @@ export function App() {
           </ShowcaseSection>
 
           <ShowcaseSection title="Reduced motion">
-            {' '}
             <MitumbaText tone="secondary">
               The live card follows the device. Deterministic cards exercise both public override
               states without a showcase-owned platform listener.
