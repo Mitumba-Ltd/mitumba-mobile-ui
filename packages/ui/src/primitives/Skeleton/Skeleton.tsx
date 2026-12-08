@@ -23,9 +23,17 @@ const CIRCLE_SIZE = 40
  *
  * It is hidden from assistive technology and never focusable: the region that contains it owns
  * the busy or status announcement (for example `accessibilityState={{ busy: true }}` on the
- * list). The pulse is one shared native animation for all skeletons on screen, so long lists stay
- * cheap on low-end Android, and it stops when reduced motion is on, including when that changes
- * while the skeleton is shown.
+ * list). The pulse is one shared native animation for all skeletons on screen, and it stops when
+ * reduced motion is on, including when that changes while the skeleton is shown.
+ *
+ * Lists: a few placeholder rows fill the first screen; there is no need to render one per
+ * expected item. On low-end Android, prefer `animated={false}` for long or nested placeholder
+ * trees, since every pulsing view is still composited each frame.
+ *
+ * Consumer `style` comes first: it can position the placeholder (margins, alignment, flex), but
+ * its size comes from `width`, `height` and `size`, and its colour and shape from `tone` and
+ * `shape`. The fills are deliberately faint (about 1.2:1 on `default`, 1.3:1 on `subtle`):
+ * decorative, so they suggest layout without reading as content.
  */
 export function Skeleton({
   shape = 'text',
@@ -53,6 +61,7 @@ export function Skeleton({
       {...viewProps}
       accessible={false}
       accessibilityElementsHidden
+      aria-hidden
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
       style={[style, toneStyles[tone], dimensions, moving && { opacity: pulseOpacity }]}
