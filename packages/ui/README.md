@@ -55,6 +55,7 @@ console.log(mobileTheme.colors.green)
 - `elevation` maps semantic depth levels to native Android and iOS surface styles.
 - `Surface` provides a non-interactive container with semantic tone, radius, spacing, and depth.
 - `Skeleton` provides a decorative loading placeholder (`text`, `circle`, `rect`; `default` and `subtle` tones). It is hidden from assistive technology, so the containing region announces busy. All skeletons share one native pulse, which stops under reduced motion; `animated={false}` keeps it static.
+- `Progress` provides a linear progress bar. With a `value` (clamped to `min`..`max`) it exposes the progressbar role and its value; without one it announces busy and a segment sweeps, or a steady fill shows under reduced motion. It never runs the work itself; name it with `accessibilityLabel`.
 
 Only exports from the package root are public API. Imports into `src/` or `lib/` are unsupported.
 
