@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar'
 import {
   MitumbaButton,
   MitumbaText,
+  Progress,
   ReducedMotionProvider,
   Skeleton,
   Surface,
@@ -209,6 +210,45 @@ export function App() {
               <Skeleton animated={false} shape="rect" height={48} width={120} />
               <MitumbaText tone="secondary">Static by choice.</MitumbaText>
             </View>
+          </ShowcaseSection>
+
+          <ShowcaseSection title="Progress">
+            <MitumbaText tone="secondary">
+              Determinate bars expose their value to the screen reader; the parent names them.
+            </MitumbaText>
+            <Progress accessibilityLabel="Upload, not started" value={0} />
+            <Progress accessibilityLabel="Upload, half done" value={50} />
+            <Progress accessibilityLabel="Upload, done" value={100} />
+            <Progress
+              accessibilityLabel="Photos uploaded"
+              max={8}
+              min={0}
+              size="medium"
+              value={3}
+            />
+            <MitumbaText tone="secondary">
+              Out-of-range values are clamped; a value that is not a number shows as empty.
+            </MitumbaText>
+            <Progress accessibilityLabel="Clamped to done" value={150} />
+            <Progress accessibilityLabel="Not a number" value={Number.NaN} />
+            <MitumbaText tone="secondary">
+              Tones add emphasis; the length carries the meaning.
+            </MitumbaText>
+            <Progress accessibilityLabel="Budget used" tone="warning" value={80} />
+            <Progress accessibilityLabel="Budget used up" tone="danger" value={100} />
+            <ReducedMotionProvider value={false}>
+              <MitumbaText tone="secondary">
+                Unknown completion, motion on: a segment sweeps.
+              </MitumbaText>
+              <Progress accessibilityLabel="Loading listings" />
+              <Progress accessibilityLabel="Loading listings" size="medium" />
+            </ReducedMotionProvider>
+            <ReducedMotionProvider value>
+              <MitumbaText tone="secondary">
+                Unknown completion, reduced motion: a steady half-strength fill.
+              </MitumbaText>
+              <Progress accessibilityLabel="Loading listings" />
+            </ReducedMotionProvider>
           </ShowcaseSection>
 
           <ShowcaseSection title="Reduced motion">
