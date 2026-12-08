@@ -4,6 +4,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 
 import {
+  IconButton,
   MitumbaButton,
   MitumbaText,
   ReducedMotionProvider,
@@ -12,7 +13,6 @@ import {
   mobileTheme,
   useReducedMotion,
   type ElevationLevel,
-  type MitumbaButtonIconProps,
 } from '@mitumba/mobile-ui'
 
 const elevationDescriptions: Record<ElevationLevel, string> = {
@@ -43,7 +43,7 @@ function ShowcaseSection({ title, children }: ShowcaseSectionProps) {
 }
 
 // A host-drawn glyph: the package ships no icon set, so the showcase draws a plus from two bars.
-function PlusGlyph({ color, size }: MitumbaButtonIconProps) {
+function PlusGlyph({ color, size }: { color: string; size: number }) {
   const bar = Math.max(2, Math.round(size / 8))
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
@@ -167,6 +167,137 @@ export function App() {
             </MitumbaButton>
           </ShowcaseSection>
 
+          <ShowcaseSection title="Icon-only actions">
+            <MitumbaText tone="secondary">
+              Each target is at least 44 points square; the screen reader reads only the label.
+              Pressed feedback is checked by pressing.
+            </MitumbaText>
+            <View style={styles.row}>
+              <IconButton
+                accessibilityLabel="Search, ghost"
+                icon={PlusGlyph}
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Search, primary"
+                icon={PlusGlyph}
+                variant="primary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Search, secondary"
+                icon={PlusGlyph}
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Remove the listing"
+                icon={PlusGlyph}
+                variant="danger"
+                onPress={() => undefined}
+              />
+            </View>
+            <View style={styles.row}>
+              <IconButton
+                accessibilityLabel="Search, small"
+                icon={PlusGlyph}
+                size="small"
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Search, medium"
+                icon={PlusGlyph}
+                size="medium"
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Search, large"
+                icon={PlusGlyph}
+                size="large"
+                variant="secondary"
+                onPress={() => undefined}
+              />
+            </View>
+            <MitumbaText tone="secondary">Disabled and loading, in each variant.</MitumbaText>
+            <View style={styles.row}>
+              <IconButton
+                accessibilityLabel="Search, ghost, disabled"
+                disabled
+                icon={PlusGlyph}
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Search, primary, disabled"
+                disabled
+                icon={PlusGlyph}
+                variant="primary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Search, secondary, disabled"
+                disabled
+                icon={PlusGlyph}
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Remove the listing, disabled"
+                disabled
+                icon={PlusGlyph}
+                variant="danger"
+                onPress={() => undefined}
+              />
+            </View>
+            <View style={styles.row}>
+              <IconButton
+                accessibilityLabel="Searching, ghost"
+                icon={PlusGlyph}
+                loading
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Searching, primary"
+                icon={PlusGlyph}
+                loading
+                variant="primary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Searching, secondary"
+                icon={PlusGlyph}
+                loading
+                variant="secondary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Removing the listing"
+                icon={PlusGlyph}
+                loading
+                variant="danger"
+                onPress={() => undefined}
+              />
+            </View>
+            <MitumbaText tone="secondary">
+              A glyph that renders nothing keeps the full 48 point target; the long label is only
+              read aloud.
+            </MitumbaText>
+            <View style={styles.row}>
+              <IconButton
+                accessibilityLabel="No glyph"
+                icon={() => null}
+                variant="primary"
+                onPress={() => undefined}
+              />
+              <IconButton
+                accessibilityLabel="Ongeza tangazo jipya kwenye duka lako la nguo za mitumba"
+                icon={PlusGlyph}
+                variant="secondary"
+                onPress={() => undefined}
+              />
+            </View>
+          </ShowcaseSection>
           <ShowcaseSection title="Reduced motion">
             <MitumbaText tone="secondary">
               The live card follows the device. Deterministic cards exercise both public override
@@ -378,6 +509,12 @@ const styles = StyleSheet.create({
     gap: mobileTheme.spacing.lg,
   },
   sectionContent: {
+    gap: mobileTheme.spacing.base,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
     gap: mobileTheme.spacing.base,
   },
   policyGrid: {

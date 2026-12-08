@@ -54,6 +54,7 @@ console.log(mobileTheme.colors.green)
 - `ReducedMotionProvider` supplies a deterministic policy to one controlled subtree.
 - `elevation` maps semantic depth levels to native Android and iOS surface styles.
 - `Surface` provides a non-interactive container with semantic tone, radius, spacing, and depth.
+- `IconButton` provides an icon-only action with a required `accessibilityLabel`, the button variants (default `ghost`), and 44, 48 and 56 point square targets. The host draws the glyph through the `icon` render prop (`{ color, size }`); it is hidden from assistive technology, so the label is the only announcement. `loading` shows a native activity indicator and announces busy.
 
 Only exports from the package root are public API. Imports into `src/` or `lib/` are unsupported.
 
