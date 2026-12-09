@@ -8,6 +8,7 @@ import {
   MitumbaButton,
   MitumbaText,
   ReducedMotionProvider,
+  Skeleton,
   Surface,
   elevation,
   mobileTheme,
@@ -167,6 +168,49 @@ export function App() {
             </MitumbaButton>
           </ShowcaseSection>
 
+          <ShowcaseSection title="Loading placeholders">
+            <MitumbaText tone="secondary">
+              Placeholders are hidden from the screen reader; the list around them announces that it
+              is loading.
+            </MitumbaText>
+            <ReducedMotionProvider value={false}>
+              <MitumbaText tone="secondary">
+                Motion on: the placeholders pulse together.
+              </MitumbaText>
+              <Surface
+                accessibilityLabel="Loading listings"
+                accessibilityState={{ busy: true }}
+                accessible
+                bordered
+              >
+                <View style={styles.skeletonRow}>
+                  <Skeleton shape="circle" />
+                  <View style={styles.skeletonLines}>
+                    <Skeleton width="70%" />
+                    <Skeleton width="40%" />
+                  </View>
+                </View>
+                <Skeleton shape="rect" />
+              </Surface>
+            </ReducedMotionProvider>
+            <Surface tone="subtle">
+              <Skeleton animated={false} tone="subtle" width="60%" />
+            </Surface>
+            <ReducedMotionProvider value>
+              <MitumbaText tone="secondary">
+                Reduced motion: the same placeholders, without the pulse.
+              </MitumbaText>
+              <View style={styles.skeletonRow}>
+                <Skeleton shape="circle" size={32} />
+                <Skeleton width="50%" />
+              </View>
+            </ReducedMotionProvider>
+            <View style={styles.skeletonRow}>
+              <Skeleton animated={false} shape="rect" height={48} width={120} />
+              <MitumbaText tone="secondary">Static by choice.</MitumbaText>
+            </View>
+          </ShowcaseSection>
+
           <ShowcaseSection title="Icon-only actions">
             <MitumbaText tone="secondary">
               Each target is at least 44 points square; the screen reader reads only the label.
@@ -298,6 +342,7 @@ export function App() {
               />
             </View>
           </ShowcaseSection>
+
           <ShowcaseSection title="Reduced motion">
             <MitumbaText tone="secondary">
               The live card follows the device. Deterministic cards exercise both public override
@@ -510,6 +555,15 @@ const styles = StyleSheet.create({
   },
   sectionContent: {
     gap: mobileTheme.spacing.base,
+  },
+  skeletonRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: mobileTheme.spacing.base,
+  },
+  skeletonLines: {
+    flex: 1,
+    gap: mobileTheme.spacing.sm,
   },
   row: {
     flexDirection: 'row',
