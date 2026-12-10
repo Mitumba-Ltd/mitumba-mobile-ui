@@ -43,3 +43,7 @@ jobs:
 
       - name: Verify packed package in Expo
         run: npm run verify:package
+
+      - name: Check Expo dependency versions
+        working-directory: apps/showcase
+        run: npx expo install --check
