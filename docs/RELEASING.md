@@ -4,7 +4,7 @@ Releases use Changesets and npm trusted publishing through GitHub Actions OIDC. 
 
 ## Current published baseline
 
-`@mitumba/mobile-ui@0.1.0` is the supported `latest` release. It was published from `main` through `.github/workflows/publish.yml` with npm provenance on September 11, 2026.
+`@mitumba/mobile-ui@0.2.0` is the supported `latest` release. It was published from `main` through `.github/workflows/publish.yml` with npm provenance on December 10, 2026. The first supported release, `0.1.0`, was published the same way on September 11, 2026.
 
 The one-time package reservation `0.0.0` remains deprecated under the `bootstrap` tag. The bootstrap is complete and must never be repeated.
 

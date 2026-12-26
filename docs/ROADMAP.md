@@ -114,7 +114,7 @@ Establish the reusable behavior needed by later marketplace components.
 - richer showcase coverage for foundation states
 - test substrate only if separately and explicitly approved
 
-This slice ships as a single `0.2.0` cut. The foundations are merged but deliberately unreleased: a reduced-motion hook and an elevation record give consumer apps little until `Skeleton`, `Progress`, and `Surface` consume them, and cutting early would push every component to `0.3.0` and renumber the slices below.
+This slice shipped as a single `0.2.0` cut, published to npm on December 10, 2026 ([tracker #6](https://github.com/Mitumba-Ltd/mitumba-mobile-ui/issues/6)). The foundations were held unreleased until `Skeleton`, `Progress`, and `Surface` consumed them, so the components did not push to `0.3.0` and renumber the slices below.
 
 ### `0.3.0` — buyer listing tile
 

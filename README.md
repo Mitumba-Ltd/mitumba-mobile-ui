@@ -6,7 +6,7 @@ The repository publishes [`@mitumba/mobile-ui`](./packages/ui) and contains a pr
 
 ## Status
 
-The deprecated `0.0.0` bootstrap reservation is live on npm, and the GitHub Actions OIDC trusted publisher has been configured. The package is preparing its first supported public `0.1.0` release. It is first-party-first: Mitumba's buyer and seller applications are the primary supported consumers.
+`@mitumba/mobile-ui@0.2.0` is the supported `latest` release on npm, published through the GitHub Actions OIDC trusted publisher with provenance. The deprecated `0.0.0` bootstrap reservation remains under the `bootstrap` tag. The package is first-party-first: Mitumba's buyer and seller applications are the primary supported consumers.
 
 ## Structure
 
