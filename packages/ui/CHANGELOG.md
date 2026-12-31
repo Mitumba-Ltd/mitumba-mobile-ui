@@ -1,5 +1,11 @@
 # @mitumba/mobile-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 637c785: Add an optional `labelStyle` prop to `MitumbaButton`, composed after the button's own label styles, so a host can apply its own font family to button labels.
+
 ## 0.2.0
 
 ### Minor Changes
