@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ScrollView, StyleSheet, View } from 'react-native'
+import { Platform, ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 
@@ -16,6 +16,9 @@ import {
   useReducedMotion,
   type ElevationLevel,
 } from '@mitumba/mobile-ui'
+
+// Stands in for a family the host registers with expo-font.
+const hostLabelStyle = { fontFamily: Platform.select({ ios: 'Georgia', default: 'serif' }) }
 
 const elevationDescriptions: Record<ElevationLevel, string> = {
   flat: 'In-page content with no separation shadow.',
@@ -143,6 +146,21 @@ export function App() {
             <MitumbaText tone="secondary">
               Primary action pressed {pressCount} {pressCount === 1 ? 'time' : 'times'}.
             </MitumbaText>
+          </ShowcaseSection>
+
+          <ShowcaseSection title="Button label with a host font family">
+            <MitumbaButton fullWidth labelStyle={hostLabelStyle} onPress={() => undefined}>
+              Label in the host face
+            </MitumbaButton>
+            <MitumbaButton
+              fullWidth
+              labelStyle={hostLabelStyle}
+              loading
+              variant="secondary"
+              onPress={() => undefined}
+            >
+              Loading keeps the label hidden
+            </MitumbaButton>
           </ShowcaseSection>
 
           <ShowcaseSection title="Actions with a leading icon">

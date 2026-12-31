@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { PressableProps } from 'react-native'
+import type { PressableProps, StyleProp, TextStyle } from 'react-native'
 
 export type MitumbaButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type MitumbaButtonSize = 'small' | 'medium' | 'large'
@@ -35,6 +35,12 @@ export interface MitumbaButtonProps extends Omit<PressableProps, ControlledPress
   disabled?: boolean
   /** Stretches the button to the width of its parent. */
   fullWidth?: boolean
+  /**
+   * Style for the label text, so a host can apply its own font family. It composes after the
+   * button's own label styles, and the hidden label of the loading state still wins, so the
+   * button's own tone and visibility cannot be broken by it.
+   */
+  labelStyle?: StyleProp<TextStyle>
   /**
    * Renders a decorative glyph before the label. The host supplies the glyph from its own icon
    * set; it is hidden from assistive technology, so the label stays the accessible name.

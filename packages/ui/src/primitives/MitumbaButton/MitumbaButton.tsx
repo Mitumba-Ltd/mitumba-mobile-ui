@@ -101,6 +101,7 @@ export function MitumbaButton({
   fullWidth = false,
   disabled = false,
   icon,
+  labelStyle,
   accessibilityLabel,
   style,
   ...pressableProps
@@ -140,7 +141,7 @@ export function MitumbaButton({
       <MitumbaText
         accessibilityElementsHidden={loading}
         importantForAccessibility={loading ? 'no-hide-descendants' : 'auto'}
-        style={loading && styles.hiddenLabel}
+        style={[labelStyle, loading && styles.hiddenLabel]}
         tone={textTones[variant]}
         variant="label"
         weight="bold"
